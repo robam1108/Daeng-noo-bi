@@ -18,7 +18,7 @@ export async function getCachedRegion(areaCode: number, page = 1) {
     const { places, updatedAt } = snap.data() as { places: Place[]; updatedAt: Timestamp };
     const age = Date.now() - updatedAt.toMillis();
 
-    if (age < TTL_MS) {
+    if (age < TTL_MS && places.length > 0) {
       // console.log(`✅[캐시 히트] regionPlaces/${areaCode}_page_${page} (age: ${Math.floor(age / 1000)}s)`);
       return places;
     }
@@ -29,7 +29,10 @@ export async function getCachedRegion(areaCode: number, page = 1) {
 
   // console.log(`🔄 [API 호출] fetchRegionPlacesFromAPI(${areaCode}, ${page})`);
   const fresh = await fetchRegionPlacesFromAPI(areaCode, page);
-  await setDoc(ref, { places: fresh, updatedAt: serverTimestamp() });
+  // 빈 응답(API 오류 포함)은 저장하지 않아 기존 캐시를 덮어쓰지 않게 함
+  if (fresh.length > 0) {
+    await setDoc(ref, { places: fresh, updatedAt: serverTimestamp() });
+  }
   return fresh;
 }
 
@@ -45,7 +48,7 @@ export async function getCachedTheme(
       snap.data() as { places: Place[]; updatedAt: Timestamp };
     const age = Date.now() - updatedAt.toMillis();
 
-    if (age < TTL_MS) {
+    if (age < TTL_MS && places.length > 0) {
       // console.log(`✅[캐시 히트] ${themeKey}_page_${page} (age ${Math.floor(age / 1000)}s)`);
       return places;
     } else {
@@ -57,7 +60,9 @@ export async function getCachedTheme(
 
   // console.log(`🔄[API 호출] fetchThemePlacesFromAPI(${themeKey}, ${page})`);
   const fresh = await fetchThemePlacesFromAPI(themeKey, page);
-  await setDoc(ref, { places: fresh, updatedAt: serverTimestamp() });
+  if (fresh.length > 0) {
+    await setDoc(ref, { places: fresh, updatedAt: serverTimestamp() });
+  }
   return fresh;
 }
 
@@ -72,7 +77,7 @@ export async function getCachedPlaceDetail(contentId: string): Promise<PlaceDeta
     const { detail, updatedAt } = snap.data() as { detail: PlaceDetail; updatedAt: Timestamp };
     const age = Date.now() - updatedAt.toMillis();
 
-    if (age < TTL_MS) {
+    if (age < TTL_MS && detail) {
       // console.log(`✅[캐시 히트] placeDetails/${contentId} (age: ${Math.floor(age / 1000)}s)`);
       return detail;
     }
@@ -83,7 +88,9 @@ export async function getCachedPlaceDetail(contentId: string): Promise<PlaceDeta
 
   // console.log(`🔄 [API 호출] fetchPlaceDetailFromAPI(${contentId})`);
   const freshDetail = await fetchPlaceDetailFromAPI(contentId);
-  await setDoc(ref, { detail: freshDetail, updatedAt: serverTimestamp() });
+  if (freshDetail) {
+    await setDoc(ref, { detail: freshDetail, updatedAt: serverTimestamp() });
+  }
   return freshDetail!;
 }
 
@@ -98,7 +105,7 @@ export async function getCachedPlaceImages(contentId: string): Promise<PlaceImag
     const { images, updatedAt } = snap.data() as { images: PlaceImage[]; updatedAt: Timestamp };
     const age = Date.now() - updatedAt.toMillis();
 
-    if (age < TTL_MS) {
+    if (age < TTL_MS && images?.length) {
       // console.log(`✅[캐시 히트] placeImages/${contentId} (age: ${Math.floor(age / 1000)}s)`);
       return images;
     }
@@ -109,7 +116,9 @@ export async function getCachedPlaceImages(contentId: string): Promise<PlaceImag
 
   // console.log(`🔄 [API 호출] fetchPlaceImageFromAPI(${contentId})`);
   const freshImages = await fetchPlaceImageFromAPI(contentId);
-  await setDoc(ref, { images: freshImages, updatedAt: serverTimestamp() });
+  if (freshImages?.length) {
+    await setDoc(ref, { images: freshImages, updatedAt: serverTimestamp() });
+  }
   return freshImages!;
 }
 

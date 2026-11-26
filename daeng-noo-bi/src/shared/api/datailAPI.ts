@@ -7,8 +7,8 @@ export async function fetchDetailImage(
   // detailImage 시도
   try {
     const images = await fetchTourAPI(
-      "KorPetTourService",
-      "detailImage",
+      "KorPetTourService2",
+      "detailImage2",
       { contentId }
     );
     if (Array.isArray(images) && images.length > 0) {
@@ -26,14 +26,9 @@ export async function fetchDetailImage(
   // detailCommon 시도
   try {
     const commons = await fetchTourAPI(
-      "KorPetTourService",
-      "detailCommon",
-      {
-        contentId,
-        defaultYN: "Y",
-        firstImageYN: "Y",
-        introYN: "N",
-      }
+      "KorPetTourService2",
+      "detailCommon2",
+      { contentId }
     );
 
     if (Array.isArray(commons) && commons.length > 0) {

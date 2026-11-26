@@ -69,13 +69,13 @@ export async function fetchPlacesByTheme(
   const calls = configs.flatMap(cfg =>
     REGION_CODES.map(areaCode =>
       fetchTourAPI(
-        'KorPetTourService',
-        'areaBasedList',
+        'KorPetTourService2',
+        'areaBasedList2',
         {
           contentTypeId: cfg.contentTypeId,
           numOfRows:     String(PAGE_SIZE),
           pageNo:        String(page),
-          arrange:       'P',
+          arrange:       'Q',
           areaCode:      String(areaCode),
           MobileOS:      'ETC',
           MobileApp:     'PetTourApp',
@@ -130,13 +130,10 @@ const enriched: Place[] = await Promise.all(
     if (!addr) {
       try {
         const commonRes = await fetchTourAPI(
-          'KorPetTourService',
-          'detailCommon',
+          'KorPetTourService2',
+          'detailCommon2',
           {
             contentId:    p.contentid,
-            defaultYN:    'Y',
-            firstImageYN: 'Y',
-            mapInfoYN:    'Y',
             _type:        'json',
           }
         );

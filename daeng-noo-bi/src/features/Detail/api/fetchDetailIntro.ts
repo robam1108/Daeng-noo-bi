@@ -116,8 +116,8 @@ export async function fetchDetailIntro(
 ): Promise<DetailIntroResponse | null> {
     try {
         const items = await fetchTourAPI(
-            "KorPetTourService",
-            "detailIntro",
+            "KorPetTourService2",
+            "detailIntro2",
             { contentId, contentTypeId }
         );
         const raw = Array.isArray(items) ? items[0] : items;

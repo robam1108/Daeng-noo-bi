@@ -1,5 +1,5 @@
 import PopularCardList from "../../Popular/components/PopularCardList";
-import { fetchPopularPlaces, Place } from "../../Popular/api/popularAPI";
+import { fetchTopFavoritedPlaces, Place } from "../../Popular/api/popularAPI";
 import { useEffect, useState } from "react";
 import Loading from "../../../shared/components/Loading/Loading";
 import Error from "../../../shared/components/Error/Error";
@@ -14,7 +14,8 @@ const PopularspotList = () => {
             setLoading(true);
             setError(null);
             try {
-                const data = await fetchPopularPlaces(1);
+                // 실시간 인기 페이지와 같은 찜 수 기준 목록
+                const data = await fetchTopFavoritedPlaces();
                 setPlaces(data);
             } catch (err) {
                 console.error(err);

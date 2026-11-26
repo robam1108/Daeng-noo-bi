@@ -17,8 +17,8 @@ export async function fetchPlaceImage(
     contentId: string
 ): Promise<PlaceImage[] | null> {
     try {
-        // 1) API 호출: detailImage
-        const items = await fetchTourAPI('KorPetTourService', 'detailImage', {
+        // 1) API 호출: detailImage2
+        const items = await fetchTourAPI('KorPetTourService2', 'detailImage2', {
             contentId,        // 필수: 콘텐츠 ID
             imageYN: 'Y',
             numOfRows: '4',

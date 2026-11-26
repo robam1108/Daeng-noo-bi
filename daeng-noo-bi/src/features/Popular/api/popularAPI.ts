@@ -32,19 +32,19 @@ export async function fetchPopularPlaces(page = 1): Promise<Place[]> {
     numOfRows: String(PAGE_SIZE),
     pageNo:    String(page),
     contentTypeId: '12',
-    arrange:   'P',
+    arrange:   'Q',
     mapX:       '127.5',      // 전국 중심 경도
     mapY:       '36.5',       // 전국 중심 위도
-    radius:    '200000',     // 반경 200km (m 단위)
+    radius:    '20000',      // v2 최대 반경 20km (m 단위)
     MobileOS:  'ETC',
     MobileApp: 'PetTourApp',
     _type:     'json',
   };
 
-  // 1) locationBasedList 호출
+  // 1) locationBasedList2 호출
   const result = await fetchTourAPI(
-    'KorPetTourService',
-    'locationBasedList',
+    'KorPetTourService2',
+    'locationBasedList2',
     params
   );
   const raw: RawPlace[] = Array.isArray(result)

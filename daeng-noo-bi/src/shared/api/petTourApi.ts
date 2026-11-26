@@ -25,8 +25,7 @@ function toSecureUrl(url?: string): string | null {
 
 /**
  * contentId 하나로 최소 요약 정보만 뽑아온다.
- * KorService 의 detailCommon 오퍼레이션을 사용하며,
- * 불필요한 필드는 요청하지 않아 응답이 가볍다.
+ * KorPetTourService2 의 detailCommon2 오퍼레이션을 사용한다.
  *
  * @param contentId 관광지 고유 ID
  * @returns PlaceDetail 객체 또는 null (조회 실패 시)
@@ -35,16 +34,9 @@ export async function fetchPlaceDetail(
     contentId: string
 ): Promise<PlaceDetail | null> {
     try {
-        // 1) API 호출: detailCommon
-        const items = await fetchTourAPI('KorPetTourService', 'detailCommon', {
+        // 1) API 호출: detailCommon2 (v2부터 기본정보·개요·주소·이미지가 모두 기본으로 옴)
+        const items = await fetchTourAPI('KorPetTourService2', 'detailCommon2', {
             contentId,        // 필수: 콘텐츠 ID
-            // contentTypeId,
-            defaultYN: 'Y',   // 기본정보는 생략 (필요 없으면 N)
-            overviewYN: 'Y',  // 개요 생략
-            addrinfoYN: 'Y',  // 주소만 가져오기
-            firstImageYN: 'Y',// 첫 번째 이미지 URL
-            // API 문서에 따라 secondImageYN 옵션이 있다면 추가 요청
-            // secondImageYN: 'Y',
         });
 
         // 디버깅용 로그

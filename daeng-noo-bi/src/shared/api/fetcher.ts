@@ -89,8 +89,8 @@ export async function searchPlacesByKeyword(
   arrange: 'A' | 'B' | 'C' = 'C'
 ): Promise<SearchPlace[]> {
   const items = await fetchTourAPI(
-    'KorPetTourService',
-    'searchKeyword',
+    'KorPetTourService2',
+    'searchKeyword2',
     {
       keyword,
       pageNo:    pageNo.toString(),

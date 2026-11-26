@@ -23,11 +23,11 @@ export async function fetchPetFriendlyPlacesByRegion(
   areaCode: number,
   page: number = 1
 ): Promise<Place[]> {
-  // 1) areaBasedList 호출
+  // 1) areaBasedList2 호출 (v2에는 조회순 P가 없어 이미지 있는 수정일순 Q 사용)
   const params = {
     numOfRows: String(PAGE_SIZE),
     pageNo: String(page),
-    arrange: 'P',
+    arrange: 'Q',
     areaCode: String(areaCode),
     MobileOS: 'ETC',
     MobileApp: 'PetTourApp',
@@ -35,8 +35,8 @@ export async function fetchPetFriendlyPlacesByRegion(
   };
 
   const result = await fetchTourAPI(
-    'KorPetTourService',
-    'areaBasedList',
+    'KorPetTourService2',
+    'areaBasedList2',
     params
   );
 
@@ -57,9 +57,9 @@ const toSecureUrl = (url?: string): string =>
       let img = toSecureUrl(p.firstimage) || toSecureUrl(p.firstimage2) || '';
       if (!img) {
         const imgRes = await fetchTourAPI(
-          'KorPetTourService',
-          'detailImage',
-          { contentId: p.contentid, imageYN: 'Y', subImageYN: 'Y', _type: 'json' }
+          'KorPetTourService2',
+          'detailImage2',
+          { contentId: p.contentid, imageYN: 'Y', _type: 'json' }
         );
         const items = Array.isArray(imgRes) ? imgRes
                     : imgRes ? [imgRes]
@@ -73,9 +73,9 @@ const toSecureUrl = (url?: string): string =>
         // p.addr1/addr2가 없을 때만 detailCommon 호출
         try {
           const commonRes = await fetchTourAPI(
-            'KorPetTourService',
-            'detailCommon',
-            { contentId: p.contentid, defaultYN: 'Y', firstImageYN: 'Y', mapInfoYN: 'Y', _type: 'json' }
+            'KorPetTourService2',
+            'detailCommon2',
+            { contentId: p.contentid, _type: 'json' }
           );
           const arr = Array.isArray(commonRes) ? commonRes
                     : commonRes ? [commonRes]
